@@ -20,7 +20,8 @@
 // Optioneel: &rot=rechts (andersom draaien), &poll=15 (minuten tussen controles)
 var q = new URLSearchParams(location.search);
 var screenName = q.get('screen') || 'liggend';
-var rot = q.get('rot') === 'rechts' ? 90 : -90;
+var rotParam = q.get('rot');
+var rot = rotParam === 'rechts' ? 90 : (rotParam === 'links' || rotParam === null ? -90 : (parseFloat(rotParam) || 0));
 var pollMin = parseFloat(q.get('poll')) || 15;
 var v = document.getElementById('v');
 var stage = document.getElementById('stage');
@@ -29,9 +30,10 @@ var currentVersion = null, pendingVersion = null;
 function layout() {
   var w = window.innerWidth, h = window.innerHeight;
   if (screenName === 'staand') {
-    // video is staand (hoog); we draaien het geheel 90 graden op een liggend scherm
-    stage.style.width = h + 'px';
-    stage.style.height = w + 'px';
+    // video is staand (hoog); standaard draaien we het geheel 90 graden op een liggend scherm
+    var sideways = Math.abs(rot) % 180 === 90;
+    stage.style.width = (sideways ? h : w) + 'px';
+    stage.style.height = (sideways ? w : h) + 'px';
     stage.style.transform = 'translate(-50%,-50%) rotate(' + rot + 'deg)';
   } else {
     stage.style.width = w + 'px';
