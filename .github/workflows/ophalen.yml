@@ -1,0 +1,44 @@
+name: Video ophalen en verwerken
+on:
+  push:
+    paths:
+      - 'jobs/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: ophalen
+  cancel-in-progress: false
+jobs:
+  verwerk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Videos downloaden en omzetten naar 1080p
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq >/dev/null
+          mkdir -p videos tmp
+          for job in jobs/*.json; do
+            screen=$(jq -r .screen "$job"); url=$(jq -r .url "$job")
+            [ -n "$screen" ] && [ "$url" != "null" ] || continue
+            echo "== $screen"
+            curl -fsSL --retry 3 -o "tmp/$screen.mp4" "$url"
+            if [ "$screen" = "staand" ]; then vf="scale=1080:1920"; else vf="scale=1920:1080"; fi
+            for crf in 20 24 28; do
+              ffmpeg -y -v error -i "tmp/$screen.mp4" -vf "$vf" -c:v libx264 -crf $crf -preset veryfast \
+                -pix_fmt yuv420p -r 30 -c:a aac -b:a 128k -movflags +faststart "videos/bar_$screen.mp4"
+              size=$(stat -c%s "videos/bar_$screen.mp4")
+              [ "$size" -lt 90000000 ] && break
+            done
+            echo "$screen: $size bytes"
+            ver=$(date +%Y%m%d%H%M%S)
+            jq --arg s "$screen" --arg v "$ver" '.[$s]=$v' videos/version.json > tmp/v.json && mv tmp/v.json videos/version.json
+            git rm -q -f "$job"
+          done
+          rm -rf tmp
+      - name: Opslaan
+        run: |
+          git config user.name "tv-bot"; git config user.email "tv-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Nieuwe video's" || exit 0
+          git push
