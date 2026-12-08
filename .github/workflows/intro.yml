@@ -19,15 +19,8 @@ jobs:
           curl -fsSL --retry 3 -o tmp/intro.mp4 "$url"
           ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv=p=0 tmp/intro.mp4 | tee intro/uit/info.txt
           enc="-c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart"
-          # A: uitgerekte, sterk vervaagde achtergrond
-          ffmpeg -y -v error -i tmp/intro.mp4 -filter_complex "[0:v]split=2[a][b];[b]scale=1080:1920,boxblur=120:10[bg];[a]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p" -an $enc intro/uit/intro_A.mp4
-          # B: gevulde, vervaagde achtergrond (zoom op midden)
-          ffmpeg -y -v error -i tmp/intro.mp4 -filter_complex "[0:v]split=2[a][b];[b]scale=-2:1920,crop=1080:1920,boxblur=90:8[bg];[a]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p" -an $enc intro/uit/intro_B.mp4
-          # C: effen crèmekleur
-          ffmpeg -y -v error -i tmp/intro.mp4 -filter_complex "color=c=0xf8f6ec:s=1080x1920:r=30[bg];[0:v]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p" -an $enc intro/uit/intro_C.mp4
-          for v in A B C; do
-            ffmpeg -y -v error -i intro/uit/intro_$v.mp4 -vf "fps=1/1.2,scale=270:-1,tile=6x1" -frames:v 1 intro/uit/blad_$v.jpg
-          done
+          ffmpeg -y -v error -i tmp/intro.mp4 -filter_complex "[0:v]crop=iw*0.9:ih*0.9,scale=1080:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1\,min(X\,W-1-X)/110)*min(1\,min(Y\,H-1-Y)/110)'[fg];color=c=0xf1eddd:s=1080x1920:r=30[bg];[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[v]" -map "[v]" -map 0:a? -c:a aac -b:a 160k $enc intro/uit/intro_D.mp4
+          ffmpeg -y -v error -i intro/uit/intro_D.mp4 -vf "fps=1/0.9,scale=270:-1,tile=6x1" -frames:v 1 intro/uit/blad_D.jpg
           rm -rf tmp
       - name: Opslaan
         run: |
