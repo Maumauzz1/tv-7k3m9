@@ -1,0 +1,44 @@
+name: Outro staand maken
+on:
+  push:
+    paths:
+      - 'outro/job.json'
+permissions:
+  contents: write
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outro bouwen
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-cormorant fontconfig >/dev/null || sudo apt-get install -y -qq ffmpeg jq fontconfig fonts-dejavu >/dev/null
+          mkdir -p tmp outro/uit
+          url=$(jq -r .url outro/job.json)
+          tekst=$(jq -r .tekst outro/job.json)
+          curl -fsSL --retry 3 -o tmp/intro.mp4 "$url"
+          ffmpeg -y -v error -ss 4 -i tmp/intro.mp4 -frames:v 1 tmp/still.png
+          FONT=$(fc-match -f '%{file}' "Cormorant Garamond:italic" || true)
+          [ -f "$FONT" ] || FONT=$(fc-match -f '%{file}' "serif:italic")
+          echo "font: $FONT" | tee outro/uit/font.txt
+          printf '%s' "$tekst" > tmp/tekst.txt
+          cat > tmp/filter.txt <<FILTER
+          [0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0:d=0.5:alpha=1[r1];
+          [0:v]crop=780:135:905:555,scale=851:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0:d=0.5:alpha=1[r2];
+          color=c=0xf6f3e8:s=1080x1920:r=30[bg];
+          [bg][r1]overlay=x=69:y=620:shortest=1[t1];
+          [t1][r2]overlay=x=114:y=1073:shortest=1[t2];
+          [t2]drawtext=fontfile=${FONT}:textfile=tmp/tekst.txt:fontsize=64:fontcolor=0x9a1b3d:x=(w-text_w)/2:y=1330:alpha='if(lt(t,0.7),0,min(1,(t-0.7)/0.5))',fade=t=out:st=2.5:d=0.5:color=0xf6f3e8,format=yuv420p[v]
+          FILTER
+          sed -i 's/^          //' tmp/filter.txt
+          ffmpeg -y -v error -loop 1 -framerate 30 -t 3 -i tmp/still.png -f lavfi -t 3 -i anullsrc=r=44100:cl=stereo -filter_complex_script tmp/filter.txt -map "[v]" -map 1:a -c:a aac -b:a 128k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart -shortest outro/uit/outro.mp4
+          ffmpeg -y -v error -i outro/uit/outro.mp4 -vf "fps=2.4,scale=216:-1,tile=7x1" -frames:v 1 outro/uit/blad.jpg
+          rm -rf tmp
+      - name: Opslaan
+        run: |
+          git config user.name "tv-bot"; git config user.email "tv-bot@users.noreply.github.com"
+          git rm -q -f outro/job.json
+          git add -A
+          git commit -m "Outro staand" || exit 0
+          git push
