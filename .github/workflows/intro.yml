@@ -10,39 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Analyseren
+      - name: Intro bouwen
         run: |
           set -e
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq python3-pil >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq >/dev/null
           mkdir -p tmp intro/uit
           url=$(jq -r .url intro/job.json)
           curl -fsSL --retry 3 -o tmp/intro.mp4 "$url"
-          ffmpeg -y -v error -i tmp/intro.mp4 -vf "fps=4,scale=480:-1,tile=6x4" -frames:v 1 intro/uit/tijdlijn.jpg
-          ffmpeg -y -v error -ss 4 -i tmp/intro.mp4 -frames:v 1 intro/uit/laatste.png
-          python3 - <<'PY' | tee intro/uit/analyse.txt
-          from PIL import Image
-          im=Image.open('intro/uit/laatste.png').convert('RGB'); W,H=im.size
-          px=im.load()
-          def dark(x,y):
-              r,g,b=px[x,y]; return (r+g+b)/3<200
-          cols=[x for x in range(W) if any(dark(x,y) for y in range(0,H,2))]
-          rows=[y for y in range(H) if any(dark(x,y) for x in range(0,W,2))]
-          print('size',W,H,'bbox x',cols[0],cols[-1],'y',rows[0],rows[-1])
-          # gaps in kolommen
-          prev=cols[0]; start=cols[0]; runs=[]
-          for x in cols[1:]:
-              if x-prev>12: runs.append((start,prev)); start=x
-              prev=x
-          runs.append((start,prev)); print('kolomgroepen',runs)
-          for (a,b) in runs:
-              ys=[y for y in range(H) if any(dark(x,y) for x in range(a,b+1,2))]
-              print('groep',a,b,'y',ys[0],ys[-1])
-          PY
+          ffmpeg -y -v error -ss 4 -i tmp/intro.mp4 -frames:v 1 tmp/still.png
+          ffmpeg -y -v error -i tmp/intro.mp4 -loop 1 -framerate 30 -t 5.5 -i tmp/still.png -filter_complex_script intro/filter.txt -map "[v]" -map 0:a? -c:a aac -b:a 160k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart intro/uit/intro_F.mp4
+          ffmpeg -y -v error -i intro/uit/intro_F.mp4 -vf "fps=2.5,scale=216:-1,tile=7x2" -frames:v 1 intro/uit/blad_F.jpg
           rm -rf tmp
       - name: Opslaan
         run: |
           git config user.name "tv-bot"; git config user.email "tv-bot@users.noreply.github.com"
           git rm -q -f intro/job.json
           git add -A
-          git commit -m "Intro analyse" || exit 0
+          git commit -m "Intro gestapeld" || exit 0
           git push
