@@ -25,8 +25,8 @@ jobs:
           echo "font: $FONT" | tee outro/uit/font.txt
           printf '%s' "$tekst" > tmp/tekst.txt
           cat > tmp/filter.txt <<FILTER
-          [0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)'[r1];
-          [0:v]crop=780:135:905:555,scale=851:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)'[r2];
+          [0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0.9:d=0.05:alpha=1[r1];
+          [0:v]crop=780:135:905:555,scale=851:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0.9:d=0.05:alpha=1[r2];
           color=c=0xf6f3e8:s=1080x1920:r=30[bg];
           [bg][r1]overlay=x=69:y=620:shortest=1[t1];
           [t1][r2]overlay=x=114:y=1073:shortest=1[t2];
