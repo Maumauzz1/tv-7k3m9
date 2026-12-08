@@ -1,0 +1,1 @@
+font: /usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf
