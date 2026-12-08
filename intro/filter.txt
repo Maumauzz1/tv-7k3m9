@@ -1,5 +1,5 @@
-[0:v]crop=665:355:240:415,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(X,W-1-X)/40)*min(1,min(Y,H-1-Y)/40)'[r1];
-[1:v]crop=745:95:925:575,scale=880:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(X,W-1-X)/30)*min(1,min(Y,H-1-Y)/30)',fade=t=in:st=2.45:d=0.5:alpha=1,fade=t=out:st=5.0:d=0.5:alpha=1[r2];
+[0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(X/50,(W-1-X)/10))*min(1,min(Y,H-1-Y)/30)'[r1];
+[1:v]crop=780:135:905:555,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*min(1,min(X,W-1-X)/20)*min(1,min(Y,H-1-Y)/20)',fade=t=in:st=2.45:d=0.5:alpha=1,fade=t=out:st=5.0:d=0.5:alpha=1[r2];
 color=c=0xf8f6ee:s=1080x1920:r=30[bg];
-[bg][r1]overlay=x='(W-w)/2':y=587:shortest=1[t1];
-[t1][r2]overlay=x='(W-w)/2':y='1107-50*(1-min(1,max(0,(t-2.45)/0.5)))':shortest=1,format=yuv420p[v]
+[bg][r1]overlay=x='(W-w)/2':y=620:shortest=1[t1];
+[t1][r2]overlay=x='(W-w)/2':y='1085-50*(1-min(1,max(0,(t-2.45)/0.5)))':shortest=1,format=yuv420p[v]
