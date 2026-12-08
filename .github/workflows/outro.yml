@@ -25,16 +25,22 @@ jobs:
           echo "font: $FONT" | tee outro/uit/font.txt
           printf '%s' "$tekst" > tmp/tekst.txt
           cat > tmp/filter.txt <<FILTER
-          [0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0:d=0.5:alpha=1[r1];
-          [0:v]crop=780:135:905:555,scale=851:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)',fade=t=in:st=0:d=0.5:alpha=1[r2];
+          [0:v]crop=720:375:200:405,scale=900:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)'[r1];
+          [0:v]crop=780:135:905:555,scale=851:-2,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((230-lum(X,Y))*14,0,255)'[r2];
           color=c=0xf6f3e8:s=1080x1920:r=30[bg];
           [bg][r1]overlay=x=69:y=620:shortest=1[t1];
           [t1][r2]overlay=x=114:y=1073:shortest=1[t2];
-          [t2]drawtext=fontfile=${FONT}:textfile=tmp/tekst.txt:fontsize=88:fontcolor=0x9a1b3d:x=(w-text_w)/2:y=1315:alpha='if(lt(t,0.7),0,min(1,(t-0.7)/0.5))',fade=t=out:st=2.5:d=0.5:color=0xf6f3e8,format=yuv420p[v]
+          [t2]drawtext=fontfile=${FONT}:textfile=tmp/tekst.txt:fontsize=88:fontcolor=0x9a1b3d:x=(w-text_w)/2:y=1315:alpha='if(lt(t,1.7),0,min(1,(t-1.7)/0.5))'[t3];
+          color=c=0xc9a02a:s=1080x640:r=30[b1];
+          color=c=0xf0245f:s=1080x640:r=30[b2];
+          color=c=0x9a1b3d:s=1080x640:r=30[b3];
+          [t3][b1]overlay=x='-1080*pow(1-min(1,max(0,(t-0.05)/0.5)),3)+1080*pow(min(1,max(0,(t-1.05)/0.5)),3)':y=0:shortest=1[c1];
+          [c1][b2]overlay=x='1080*pow(1-min(1,max(0,(t-0.15)/0.5)),3)-1080*pow(min(1,max(0,(t-1.15)/0.5)),3)':y=640:shortest=1[c2];
+          [c2][b3]overlay=x='-1080*pow(1-min(1,max(0,(t-0.25)/0.5)),3)+1080*pow(min(1,max(0,(t-1.25)/0.5)),3)':y=1280:shortest=1,fade=t=out:st=3.1:d=0.5:color=0xf6f3e8,format=yuv420p[v]
           FILTER
           sed -i 's/^          //' tmp/filter.txt
-          ffmpeg -y -v error -loop 1 -framerate 30 -t 3 -i tmp/still.png -f lavfi -t 3 -i anullsrc=r=44100:cl=stereo -filter_complex_script tmp/filter.txt -map "[v]" -map 1:a -c:a aac -b:a 128k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart -shortest outro/uit/outro.mp4
-          ffmpeg -y -v error -i outro/uit/outro.mp4 -vf "fps=2.4,scale=216:-1,tile=7x1" -frames:v 1 outro/uit/blad.jpg
+          ffmpeg -y -v error -loop 1 -framerate 30 -t 3.6 -i tmp/still.png -f lavfi -t 3.6 -i anullsrc=r=44100:cl=stereo -filter_complex_script tmp/filter.txt -map "[v]" -map 1:a -c:a aac -b:a 128k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart -shortest outro/uit/outro.mp4
+          ffmpeg -y -v error -i outro/uit/outro.mp4 -vf "fps=2.5,scale=216:-1,tile=9x1" -frames:v 1 outro/uit/blad.jpg
           rm -rf tmp
       - name: Opslaan
         run: |
