@@ -19,8 +19,9 @@ jobs:
           tekst=$(jq -r .tekst outro/job.json)
           curl -fsSL --retry 3 -o tmp/intro.mp4 "$url"
           ffmpeg -y -v error -ss 4 -i tmp/intro.mp4 -frames:v 1 tmp/still.png
-          FONT=$(fc-match -f '%{file}' "Cormorant Garamond:italic" || true)
-          [ -f "$FONT" ] || FONT=$(fc-match -f '%{file}' "serif:italic")
+          FONT=tmp/cg.ttf
+          curl -fsSL --retry 3 -o "$FONT" "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf" || true
+          if [ ! -s "$FONT" ] || [ "$(stat -c%s "$FONT")" -lt 50000 ]; then FONT=$(fc-match -f '%{file}' "serif:italic"); fi
           echo "font: $FONT" | tee outro/uit/font.txt
           printf '%s' "$tekst" > tmp/tekst.txt
           cat > tmp/filter.txt <<FILTER
@@ -29,7 +30,7 @@ jobs:
           color=c=0xf6f3e8:s=1080x1920:r=30[bg];
           [bg][r1]overlay=x=69:y=620:shortest=1[t1];
           [t1][r2]overlay=x=114:y=1073:shortest=1[t2];
-          [t2]drawtext=fontfile=${FONT}:textfile=tmp/tekst.txt:fontsize=64:fontcolor=0x9a1b3d:x=(w-text_w)/2:y=1330:alpha='if(lt(t,0.7),0,min(1,(t-0.7)/0.5))',fade=t=out:st=2.5:d=0.5:color=0xf6f3e8,format=yuv420p[v]
+          [t2]drawtext=fontfile=${FONT}:textfile=tmp/tekst.txt:fontsize=88:fontcolor=0x9a1b3d:x=(w-text_w)/2:y=1315:alpha='if(lt(t,0.7),0,min(1,(t-0.7)/0.5))',fade=t=out:st=2.5:d=0.5:color=0xf6f3e8,format=yuv420p[v]
           FILTER
           sed -i 's/^          //' tmp/filter.txt
           ffmpeg -y -v error -loop 1 -framerate 30 -t 3 -i tmp/still.png -f lavfi -t 3 -i anullsrc=r=44100:cl=stereo -filter_complex_script tmp/filter.txt -map "[v]" -map 1:a -c:a aac -b:a 128k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart -shortest outro/uit/outro.mp4
