@@ -18,7 +18,7 @@ jobs:
           url=$(jq -r .url intro/job.json)
           curl -fsSL --retry 3 -o tmp/intro.mp4 "$url"
           ffmpeg -y -v error -ss 4 -i tmp/intro.mp4 -frames:v 1 tmp/still.png
-          ffmpeg -y -v error -i tmp/intro.mp4 -loop 1 -framerate 30 -t 5.5 -i tmp/still.png -filter_complex_script intro/filter.txt -map "[v]" -map 0:a? -c:a aac -b:a 160k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart intro/uit/intro_F.mp4
+          ffmpeg -y -v error -i tmp/intro.mp4 -loop 1 -framerate 30 -t 5.5 -i tmp/still.png -filter_complex_script intro/filter.txt -t 5.5 -map "[v]" -map 0:a? -c:a aac -b:a 160k -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -r 30 -movflags +faststart intro/uit/intro_F.mp4
           ffmpeg -y -v error -i intro/uit/intro_F.mp4 -vf "fps=2.5,scale=216:-1,tile=7x2" -frames:v 1 intro/uit/blad_F.jpg
           rm -rf tmp
       - name: Opslaan
