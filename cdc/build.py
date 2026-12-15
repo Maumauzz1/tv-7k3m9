@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 font_path, text, out = sys.argv[1], sys.argv[2], sys.argv[3]
 target_w = 814          # even breed als swoosh-links tot Cools-rechts
 track = 0.06            # letterspatiering t.o.v. lettergrootte
-color = (154, 27, 61, 255)
+color = (201, 160, 42, 255)
 def width(size):
     f = ImageFont.truetype(font_path, size)
     return sum(f.getlength(c) + track * size for c in text) - track * size
