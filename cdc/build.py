@@ -1,15 +1,13 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 font_path, text, out = sys.argv[1], sys.argv[2], sys.argv[3]
-target_w = 600          # even breed als swoosh-links tot Cools-rechts
-track = 0.06            # letterspatiering t.o.v. lettergrootte
+target_w = 795          # even breed als swoosh-links tot Cools-rechts
 color = (201, 160, 42, 255)
-def width(size):
-    f = ImageFont.truetype(font_path, size)
-    return sum(f.getlength(c) + track * size for c in text) - track * size
-size = 40
-for s in range(40, 200):
-    if width(s) <= target_w: size = s
+size = 82
+f0 = ImageFont.truetype(font_path, size)
+base = sum(f0.getlength(c) for c in text)
+track_px = (target_w - base) / (len(text) - 1)
+track = track_px / size
 f = ImageFont.truetype(font_path, size)
 asc, desc = f.getmetrics()
 W = target_w + 4; H = asc + desc + 8

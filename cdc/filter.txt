@@ -2,4 +2,4 @@
 [1:v]format=rgba,fade=t=in:st=2.45:d=0.5:alpha=1,fade=t=out:st=5.0:d=0.5:alpha=1[r2];
 color=c=0xf6f3e8:s=1080x1920:r=30[bg];
 [bg][r1]overlay=x=69:y=620:shortest=1[t1];
-[t1][r2]overlay=x=238:y='1085-50*(1-min(1,max(0,(t-2.45)/0.5)))':shortest=1,format=yuv420p[v]
+[t1][r2]overlay=x=135:y='1084-50*(1-min(1,max(0,(t-2.45)/0.5)))':shortest=1,format=yuv420p[v]
