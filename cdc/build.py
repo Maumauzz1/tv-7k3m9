@@ -1,7 +1,7 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 font_path, text, out = sys.argv[1], sys.argv[2], sys.argv[3]
-target_w = 797          # even breed als swoosh-links tot Cools-rechts
+target_w = 814          # even breed als swoosh-links tot Cools-rechts
 track = 0.06            # letterspatiering t.o.v. lettergrootte
 color = (154, 27, 61, 255)
 def width(size):
