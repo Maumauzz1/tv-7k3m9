@@ -1,9 +1,9 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 font_path, text, out = sys.argv[1], sys.argv[2], sys.argv[3]
-target_w = 795          # even breed als swoosh-links tot Cools-rechts
+target_w = 799          # even breed als swoosh-links tot Cools-rechts
 color = (201, 160, 42, 255)
-size = 82
+size = 100
 f0 = ImageFont.truetype(font_path, size)
 base = sum(f0.getlength(c) for c in text)
 track_px = (target_w - base) / (len(text) - 1)
