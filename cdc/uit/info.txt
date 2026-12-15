@@ -1,1 +1,1 @@
-fontsize 105 png (818, 140)
+fontsize 77 png (604, 105)
