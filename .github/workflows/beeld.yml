@@ -23,9 +23,9 @@ jobs:
           if [ -f check/vid.json ]; then
             curl -fsSL --retry 3 -o tmp/v.mp4 "$(jq -r .url check/vid.json)"
             ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/v.mp4 > check/uit/vid_duur.txt
-            rm -f check/uit/lv_*.png
-            for t in 60 70 80 90 100 110 120 130 140; do
-              ffmpeg -y -v error -ss $t -i tmp/v.mp4 -frames:v 1 -vf "crop=1540:1080:0:0" check/uit/lv_$t.png || true
+            rm -f check/uit/lv_*.png check/uit/lw_*.png
+            for t in 80 85 90 95 100 105 110 115 120 125 130; do
+              ffmpeg -y -v error -ss $t -i tmp/v.mp4 -frames:v 1 -vf "crop=1540:1080:0:0" check/uit/lw_$t.png || true
             done
             rm -f check/vid.json
           fi
