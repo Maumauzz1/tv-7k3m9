@@ -1,0 +1,22 @@
+name: Beeld ophalen
+on:
+  push:
+    paths:
+      - 'check/img.json'
+permissions:
+  contents: write
+jobs:
+  beeld:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Afbeelding downloaden (raakt de TV-video's niet aan)
+        run: |
+          set -e
+          sudo apt-get install -y -qq jq >/dev/null
+          mkdir -p check/uit
+          curl -fsSL --retry 3 -o check/uit/pagina.png "$(jq -r .url check/img.json)"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git rm -q --cached check/img.json || true; rm -f check/img.json
+          git add -A; git commit -q -m "Pagina-afbeelding opgehaald" || true
+          git push
