@@ -1,0 +1,148 @@
+{
+ "fingerprint": "Elk tekstblok eindigt op 6 onzichtbare tekens: bits van k (MSB eerst), 0=U+200B, 1=U+200C. k loopt per rij over de velden in 'velden'.",
+ "staand": {
+  "design": "DAHZmBY_8P8",
+  "paginas": [
+   "PBxWsjV09Xx2Gyy8",
+   "PBgQQLydzWwyKw7X"
+  ],
+  "velden": [
+   "dag",
+   "maand",
+   "titel",
+   "sub",
+   "prijs"
+  ],
+  "rijen": [
+   [
+    "28",
+    "NOV",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ],
+   [
+    "12",
+    "DEC",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ],
+   [
+    "13",
+    "DEC",
+    "Kids X-masparty",
+    "Deur open 14:00 · einde 15:30",
+    "€ 8,50 p.p."
+   ],
+   [
+    "19",
+    "DEC",
+    "Kerstgala",
+    "Deur open 19:45 · einde 00:00",
+    "€ 27,50 leden · € 29,50 niet-leden"
+   ],
+   [
+    "20",
+    "DEC",
+    "Kerstgala",
+    "Deur open 18:45 · einde 23:00",
+    "€ 27,50 leden · € 29,50 niet-leden"
+   ],
+   [
+    "9",
+    "JAN",
+    "New Years Gala",
+    "Deur open 19:45 · einde 00:00",
+    "€ 25,00 leden · € 27,50 niet-leden"
+   ],
+   [
+    "23",
+    "JAN",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ]
+  ]
+ },
+ "liggend": {
+  "design": "DAHZZ5ADSPQ",
+  "paginas": [
+   "PB0G8dL11TwqkqDs"
+  ],
+  "velden": [
+   "dag",
+   "maand",
+   "categorie",
+   "titel",
+   "sub",
+   "prijs"
+  ],
+  "rijen": [
+   [
+    "28",
+    "NOV",
+    "STIJLDANSEN",
+    "Workshop Kruispolka",
+    "Deur open 19:00 · einde 23:00",
+    "€ 12,50 p.p."
+   ],
+   [
+    "28",
+    "NOV",
+    "STIJLDANSEN",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ],
+   [
+    "12",
+    "DEC",
+    "STIJLDANSEN",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ],
+   [
+    "13",
+    "DEC",
+    "KIDS & FEESTJES",
+    "Kids X-masparty",
+    "Deur open 14:00 · einde 15:30",
+    "€ 8,50 p.p."
+   ],
+   [
+    "19",
+    "DEC",
+    "STIJLDANSEN",
+    "Kerstgala",
+    "Deur open 19:45 · einde 00:00",
+    "€ 27,50 p.p leden € 29,50 oud/niet-leden"
+   ],
+   [
+    "20",
+    "DEC",
+    "STIJLDANSEN",
+    "Kerstgala",
+    "Deur open 18:45 · einde 23:00",
+    "€ 27,50 p.p leden € 29,50 oud/niet-leden"
+   ],
+   [
+    "9",
+    "JAN",
+    "STIJLDANSEN",
+    "New Years Gala",
+    "Deur open 19:45 · einde 00:00",
+    "€ 25,00 p.p leden € 27,50 oud/niet-leden"
+   ],
+   [
+    "23",
+    "JAN",
+    "STIJLDANSEN",
+    "Vrijdansen",
+    "Deur open 20:15 · einde 23:00",
+    "€ 7,50 p.p."
+   ]
+  ]
+ }
+}
