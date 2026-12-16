@@ -25,17 +25,17 @@ def spaced(x, y, text, f, fill, track, anchor_center=False):
     w = sum(f.getlength(c) for c in text) + track*(len(text)-1)
     if anchor_center: x = x - w/2
     for c in text:
-        d.text((x, y), c, font=f, fill=fill, anchor='ls'); x += f.getlength(c) + track
+        d.text((x, y), c, font=f, fill=fill, anchor='ls', stroke_width=P['stroke_mon'], stroke_fill=fill); x += f.getlength(c) + track
 for r in range(8):
     y = 132 + 76*r
     d.rectangle([50, y, 730, y+1], fill=LINE)
 for r, row in enumerate(rows):
     ys = 132 + 76*r
-    d.text((P['day_x'], ys+P['day_base']), row['dag'], font=f_day, fill=tuple(P['burg']), anchor='ms')
-    spaced(P['day_x'], ys+P['mon_base'], row['maand'], f_mon, tuple(P['gold']), P['mon_track'], True)
-    d.text((150, ys+P['title_base']), row['titel'], font=f_title, fill=tuple(P['burg']), anchor='ls')
-    d.text((151, ys+P['sub_base']), row['tijd'], font=f_sub, fill=tuple(P['dark']), anchor='ls')
+    d.text((P['day_x'], ys+P['day_base']), row['dag'], font=f_day, fill=tuple(P['burg']), anchor='ms', stroke_width=P['stroke_day'], stroke_fill=tuple(P['burg']))
+    spaced(P['day_x'], ys+P['mon_base'], row['maand'], f_mon, tuple(P['gold_mon']), P['mon_track'], True)
+    d.text((150, ys+P['title_base']), row['titel'], font=f_title, fill=tuple(P['burg']), anchor='ls', stroke_width=P['stroke_title'], stroke_fill=tuple(P['burg']))
+    d.text((151, ys+P['sub_base']), row['tijd'], font=f_sub, fill=tuple(P['dark']), anchor='ls', stroke_width=P['stroke_sub'], stroke_fill=tuple(P['dark']))
     small = 'leden' in row['prijs']
     f = f_pr_s if small else f_pr
-    d.text((730, ys+P['price_base'][r]), row['prijs'], font=f, fill=tuple(P['gold']), anchor='rs')
+    d.text((730, ys+P['price_base'][r]), row['prijs'], font=f, fill=tuple(P['gold']), anchor='rs', stroke_width=P['stroke_price'], stroke_fill=tuple(P['gold']))
 im.save(out)

@@ -19,6 +19,7 @@ jobs:
           curl -fsSL --retry 3 -o tmp/fonts/Lora.ttf "https://github.com/google/fonts/raw/main/ofl/lora/Lora%5Bwght%5D.ttf"
           ffmpeg -y -v error -ss 10 -i videos/bar_staand.mp4 -frames:v 1 -vf "crop=1080:700:0:1220" tmp/orig.png
           python3 agenda/render.py tmp/orig.png agenda/rows_current.json agenda/uit/nieuw_huidig.png tmp/fonts | tee agenda/uit/log.txt
+          python3 agenda/render.py tmp/orig.png agenda/rows_nieuw.json agenda/uit/nieuw_agenda.png tmp/fonts >/dev/null
           python3 - <<'PY'
           from PIL import Image, ImageChops
           a=Image.open('tmp/orig.png').convert('RGB'); b=Image.open('agenda/uit/nieuw_huidig.png').convert('RGB')
