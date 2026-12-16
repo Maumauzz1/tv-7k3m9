@@ -1,0 +1,35 @@
+name: Agenda test
+on:
+  push:
+    paths:
+      - 'agenda/job.json'
+permissions:
+  contents: write
+jobs:
+  maak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bouwen
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq python3-pil >/dev/null
+          mkdir -p tmp/fonts agenda/uit
+          curl -fsSL --retry 3 -o tmp/fonts/CormorantGaramond.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -fsSL --retry 3 -o tmp/fonts/Lora.ttf "https://github.com/google/fonts/raw/main/ofl/lora/Lora%5Bwght%5D.ttf"
+          ffmpeg -y -v error -ss 10 -i videos/bar_staand.mp4 -frames:v 1 -vf "crop=1080:700:0:1220" tmp/orig.png
+          python3 agenda/render.py tmp/orig.png agenda/rows_current.json agenda/uit/nieuw_huidig.png tmp/fonts
+          python3 - <<'PY'
+          from PIL import Image, ImageChops
+          a=Image.open('tmp/orig.png').convert('RGB'); b=Image.open('agenda/uit/nieuw_huidig.png').convert('RGB')
+          d=ImageChops.difference(a,b).point(lambda v:min(255,v*4))
+          s=Image.new('RGB',(1080,2100)); s.paste(a,(0,0)); s.paste(b,(0,700)); s.paste(d,(0,1400)); s.save('agenda/uit/vergelijk.png')
+          PY
+          rm -rf tmp
+      - name: Opslaan
+        run: |
+          git config user.name "tv-bot"; git config user.email "tv-bot@users.noreply.github.com"
+          git rm -q -f agenda/job.json
+          git add -A
+          git commit -m "Agenda test" || exit 0
+          git push
