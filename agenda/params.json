@@ -1,5 +1,1 @@
-{"bg":[239,235,216],"line":[219,207,160],"burg":[130,5,45],"gold":[168,134,31],"dark":[36,32,16],
- "day_x":90,"day_base":38,"day_size":42,"mon_base":64,"mon_size":18,"mon_track":3,
- "title_base":40,"title_size":42,"sub_base":60,"sub_size":22,
- "price_size":24,"price_small_size":20,
- "price_base":[36,53,36,68,34,32,32]}
+{"bg": [239, 235, 216], "line": [219, 207, 160], "burg": [130, 5, 45], "gold": [168, 134, 31], "dark": [36, 32, 16], "day_x": 90, "day_base": 38, "day_size": 44, "mon_base": 67, "mon_size": 17.5, "mon_track": 3, "title_base": 40, "title_size": 36.4, "sub_base": 68, "sub_size": 20.9, "price_size": 24, "price_small_size": 20, "price_base": [36, 50, 36, 66, 34, 32, 32]}

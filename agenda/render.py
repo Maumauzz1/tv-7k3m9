@@ -11,8 +11,10 @@ d.rectangle([40, 128, 742, 690], fill=BG)
 LINE = tuple(P['line'])
 def font(name, size, wght):
     f = ImageFont.truetype(f"{fd}/{name}", size)
-    try: f.set_variation_by_axes([wght])
-    except Exception as e: print('var fail', e)
+    try:
+        print(name, f.get_variation_axes())
+        f.set_variation_by_axes([wght])
+    except Exception as e: print('var fail', name, e)
     return f
 CG = 'CormorantGaramond.ttf'; LO = 'Lora.ttf'
 f_day = font(CG, P['day_size'], 700); f_mon = font(CG, P['mon_size'], 700)
