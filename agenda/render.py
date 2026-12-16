@@ -1,6 +1,5 @@
 import sys, json
 from PIL import Image, ImageDraw, ImageFont
-import numpy as np
 # usage: render.py base_panel.png rows.json out.png fontdir
 base, rows_f, out, fd = sys.argv[1:5]
 P = json.load(open('agenda/params.json'))
