@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'check/img.json'
+      - 'check/vid.json'
 permissions:
   contents: write
 jobs:
@@ -10,13 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Afbeelding downloaden (raakt de TV-video's niet aan)
+      - name: Downloaden (raakt de TV-video's niet aan)
         run: |
           set -e
-          sudo apt-get install -y -qq jq >/dev/null
-          mkdir -p check/uit
-          curl -fsSL --retry 3 -o check/uit/pagina.png "$(jq -r .url check/img.json)"
+          sudo apt-get install -y -qq jq ffmpeg >/dev/null
+          mkdir -p check/uit tmp
+          if [ -f check/img.json ]; then
+            curl -fsSL --retry 3 -o check/uit/pagina.png "$(jq -r .url check/img.json)"
+            rm -f check/img.json
+          fi
+          if [ -f check/vid.json ]; then
+            curl -fsSL --retry 3 -o tmp/v.mp4 "$(jq -r .url check/vid.json)"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/v.mp4 > check/uit/vid_duur.txt
+            rm -f check/uit/lv_*.png
+            for t in 60 70 80 90 100 110 120 130 140; do
+              ffmpeg -y -v error -ss $t -i tmp/v.mp4 -frames:v 1 -vf "crop=1540:1080:0:0" check/uit/lv_$t.png || true
+            done
+            rm -f check/vid.json
+          fi
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git rm -q --cached check/img.json || true; rm -f check/img.json
-          git add -A; git commit -q -m "Pagina-afbeelding opgehaald" || true
+          git add -A; git commit -q -m "Beelden opgehaald" || true
           git push
