@@ -37,5 +37,6 @@ for r, row in enumerate(rows):
     d.text((151, ys+P['sub_base']), row['tijd'], font=f_sub, fill=tuple(P['dark']), anchor='ls', stroke_width=P['stroke_sub'], stroke_fill=tuple(P['dark']))
     small = 'leden' in row['prijs']
     f = f_pr_s if small else f_pr
-    d.text((730, ys+P['price_base'][r]), row['prijs'], font=f, fill=tuple(P['gold']), anchor='rs', stroke_width=P['stroke_price'], stroke_fill=tuple(P['gold']))
+    pb = (33 if small else 36) if len(sys.argv) > 5 and sys.argv[5] == 'uniform' else P['price_base'][r]
+    d.text((730, ys+pb), row['prijs'], font=f, fill=tuple(P['gold']), anchor='rs', stroke_width=P['stroke_price'], stroke_fill=tuple(P['gold']))
 im.save(out)
