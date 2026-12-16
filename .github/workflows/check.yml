@@ -1,0 +1,38 @@
+name: Controle export
+on:
+  push:
+    paths:
+      - 'check/job.json'
+permissions:
+  contents: write
+concurrency:
+  group: check
+  cancel-in-progress: false
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export downloaden en controleren (raakt de TV-video's niet aan)
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq >/dev/null
+          mkdir -p tmp check/uit
+          url=$(jq -r .url check/job.json)
+          curl -fsSL --retry 3 -o tmp/in.mp4 "$url"
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of default=nw=1 tmp/in.mp4 | tee check/uit/probe.txt
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/in.mp4)
+          echo "duur $dur" >> check/uit/probe.txt
+          ffmpeg -y -v error -i tmp/in.mp4 -vf "scale=1080:1920" -c:v libx264 -crf 22 -preset veryfast -pix_fmt yuv420p -r 30 -c:a aac -b:a 128k -movflags +faststart check/uit/test_staand.mp4
+          for t in 5 14.75 20 30 44; do
+            ffmpeg -y -v error -ss $t -i check/uit/test_staand.mp4 -frames:v 1 -vf "crop=1080:700:0:1220" check/uit/f_$t.png || true
+          done
+          ls -la check/uit
+      - name: Opslaan
+        run: |
+          rm -rf tmp
+          git config user.name "tv-bot"; git config user.email "tv-bot@users.noreply.github.com"
+          git rm -q -f check/job.json || true
+          git add -A
+          git commit -m "Controle-export staand" || exit 0
+          git push
