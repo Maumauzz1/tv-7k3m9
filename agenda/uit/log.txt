@@ -1,0 +1,6 @@
+CormorantGaramond.ttf [{'minimum': 300, 'default': 300, 'maximum': 700, 'name': b'Weight'}]
+CormorantGaramond.ttf [{'minimum': 300, 'default': 300, 'maximum': 700, 'name': b'Weight'}]
+CormorantGaramond.ttf [{'minimum': 300, 'default': 300, 'maximum': 700, 'name': b'Weight'}]
+Lora.ttf [{'minimum': 400, 'default': 400, 'maximum': 700, 'name': b'Weight'}]
+Lora.ttf [{'minimum': 400, 'default': 400, 'maximum': 700, 'name': b'Weight'}]
+Lora.ttf [{'minimum': 400, 'default': 400, 'maximum': 700, 'name': b'Weight'}]
